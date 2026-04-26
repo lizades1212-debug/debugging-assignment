@@ -1,3 +1,9 @@
+
+// Name: Elizabeth Tsegaye Habtemariam
+// Debugging Assignment
+
+
+
 // debug.js
 // Task: Remove all odd numbers from the array
 
