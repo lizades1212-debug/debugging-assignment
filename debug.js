@@ -35,20 +35,31 @@ console.log("Final Array (Fix 2):", cleanDatabaseImmutable(data));
 
 /*
 ========================
-Task 2 Explanation
+Task 2: Debugging Report
 ========================
 
 Observation:
 - The bug first appeared at index 1 (value = 3).
 - After removing 1 at index 0, the array shifted left.
-- 3 moved into index 0, but the loop jumped to index 1, skipping it.
+- The value 3 moved into index 0, but the loop advanced to index 1.
+- As a result, the new value at index 0 was skipped.
 
 Why:
-- Removing while looping forward shifts all elements left.
-- The loop counter moves on, so the new element at the current index is skipped.
-- That’s why the pointer becomes "blind" to the next element.
+- When removing items while iterating forward, all subsequent elements shift left.
+- The loop counter still increments, so the element that slides into the current index is never checked.
+- This makes the pointer "blind" to the next element, causing skipped removals.
 
 Fix:
-1. Loop backwards when modifying the original array (so shifting doesn’t affect unseen elements).
-2. Use an immutable approach: build a new array with only valid items (e.g., filter).
+1. **Loop Backwards (In-Place Modification)**  
+   - By iterating from the end of the array to the beginning, index shifts do not affect unseen elements.  
+   - Each removal is safe because earlier elements are not yet processed.  
+
+2. **Immutable Approach (New Array)**  
+   - Instead of modifying the original array, build a new one containing only valid items.  
+   - Using `filter` ensures every element is evaluated independently, avoiding index drift.  
+
+Conclusion:
+- The bug was caused by index drift during forward iteration with `splice`.  
+- Debugging in VS Code confirmed the skipped element at index 1.  
+- Both fixes (backwards loop and immutable filter) resolve the issue and produce the expected result `[4, 6, 10]`.
 */
